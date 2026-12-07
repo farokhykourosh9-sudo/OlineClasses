@@ -4,128 +4,178 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صفحه کلاس</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn',sans-serif; }
-  body {
-    min-height:100vh;
-    background: linear-gradient(135deg,#0f172a,#1e293b,#312e81);
-    color:#fff; padding:40px 20px;
-    display:flex; flex-direction:column; align-items:center;
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif}
+  :root{
+    --bg:#0a0e17;--bg2:#0f1520;
+    --blue:#5eb3e4;--blue-light:#8fcdf0;--blue-deep:#2d7bb8;
+    --orange:#f4a261;--orange-light:#ffb877;
+    --text:#e8eef5;--muted:#7a8a9e;--border:rgba(94,179,228,0.12);
   }
-  .back-btn {
-    align-self:flex-start; max-width:900px; margin:0 auto 30px;
-    color:#94a3b8; text-decoration:none; font-size:.95rem;
-    display:flex; align-items:center; gap:6px; transition:.3s;
-    width:100%;
+  body{
+    min-height:100vh;background:var(--bg);color:var(--text);
+    overflow-x:hidden;position:relative;padding:50px 24px;
   }
-  .back-btn:hover { color:#38bdf8; }
-  .container { max-width:900px; width:100%; }
-  .class-header {
-    text-align:center; margin-bottom:50px;
-  }
-  .class-header h1 {
-    font-size:2.2rem; font-weight:900;
-    background:linear-gradient(90deg,#38bdf8,#a78bfa);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    margin-bottom:10px;
-  }
-  .class-header p { color:#94a3b8; }
 
-  .options { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  @media(max-width:640px){ .options{ grid-template-columns:1fr; } }
+  .glow-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .glow{position:absolute;border-radius:50%;filter:blur(140px);animation:float 20s ease-in-out infinite}
+  .glow.g-blue{width:600px;height:600px;background:var(--blue);top:-180px;left:-120px;opacity:.22}
+  .glow.g-orange{width:580px;height:580px;background:var(--orange);bottom:-220px;right:-160px;opacity:.18;animation-delay:-7s}
+  .glow.g-blue2{width:380px;height:380px;background:var(--blue-deep);top:50%;right:35%;opacity:.14;animation-delay:-14s}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(50px,-40px) scale(1.08)}
+  }
+  body::before{
+    content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(94,179,228,0.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(94,179,228,0.03) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+  }
 
-  .option-card {
-    background:rgba(30,41,59,0.8);
-    border:1px solid rgba(148,163,184,0.2);
-    border-radius:24px;
-    padding:40px 30px;
-    text-align:center;
-    text-decoration:none; color:#fff;
-    transition:all .35s ease;
-    position:relative; overflow:hidden;
-    backdrop-filter:blur(10px);
+  .wrap{position:relative;z-index:2;max-width:960px;margin:0 auto}
+
+  .back{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--muted);text-decoration:none;font-size:.9rem;
+    margin-bottom:40px;padding:10px 18px;border-radius:100px;
+    border:1px solid transparent;transition:.3s;
   }
-  .option-card:hover {
-    transform:translateY(-8px);
-    border-color:rgba(56,189,248,0.6);
-    box-shadow:0 20px 50px rgba(56,189,248,0.25);
+  .back:hover{color:var(--blue-light);border-color:var(--border);background:rgba(94,179,228,0.04)}
+
+  .hero{text-align:center;margin-bottom:60px}
+  .hero .label{
+    display:inline-block;padding:6px 16px;border-radius:100px;
+    background:rgba(94,179,228,0.06);
+    border:1px solid var(--border);
+    font-size:.75rem;color:var(--blue-light);
+    letter-spacing:.5px;margin-bottom:20px;
   }
-  .option-card .icon-box {
-    width:80px; height:80px;
-    border-radius:22px;
-    margin:0 auto 24px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:2.2rem;
+  .hero h1{
+    font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900;line-height:1.3;
+    background:linear-gradient(120deg,var(--blue-light),var(--blue) 40%,var(--orange-light) 70%,var(--orange));
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 6s linear infinite;
+    margin-bottom:14px;
   }
-  .option-card.live .icon-box   { background:linear-gradient(135deg,#ef4444,#f97316); }
-  .option-card.archive .icon-box{ background:linear-gradient(135deg,#38bdf8,#a78bfa); }
-  .option-card h2 { font-size:1.35rem; font-weight:700; margin-bottom:10px; }
-  .option-card p  { color:#94a3b8; font-size:.9rem; }
-  .pulse {
-    display:inline-block; width:10px; height:10px;
-    background:#ef4444; border-radius:50%;
-    margin-left:6px; animation:pulse 1.5s infinite;
+  @keyframes shine{to{background-position:200% center}}
+  .hero p{color:var(--muted);font-size:.95rem}
+
+  /* 🎯 دو گزینه */
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:680px){.options{grid-template-columns:1fr}}
+
+  .opt{
+    position:relative;display:block;text-decoration:none;color:var(--text);
+    padding:44px 32px;border-radius:26px;
+    background:linear-gradient(160deg,rgba(15,21,32,0.92),rgba(10,14,23,0.96));
+    border:1px solid var(--border);overflow:hidden;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s;
+    backdrop-filter:blur(20px);isolation:isolate;
   }
-  @keyframes pulse {
-    0%,100%{ box-shadow:0 0 0 0 rgba(239,68,68,.7); }
-    50%    { box-shadow:0 0 0 10px rgba(239,68,68,0); }
+  .opt::before{
+    content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;
   }
+  .opt.live::before{
+    background:radial-gradient(circle at 50% 0%,rgba(244,162,97,0.25),transparent 60%);
+  }
+  .opt.archive::before{
+    background:radial-gradient(circle at 50% 0%,rgba(94,179,228,0.22),transparent 60%);
+  }
+  .opt:hover::before{opacity:1}
+  .opt:hover{transform:translateY(-8px)}
+  .opt.live:hover{border-color:rgba(244,162,97,0.5);box-shadow:0 30px 60px -20px rgba(244,162,97,0.3)}
+  .opt.archive:hover{border-color:rgba(94,179,228,0.5);box-shadow:0 30px 60px -20px rgba(94,179,228,0.3)}
+
+  .opt-icon{
+    width:76px;height:76px;border-radius:22px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2rem;margin-bottom:26px;
+    transition:transform .5s;position:relative;
+  }
+  .opt.live .opt-icon{
+    background:linear-gradient(135deg,rgba(244,162,97,0.18),rgba(244,162,97,0.05));
+    border:1px solid rgba(244,162,97,0.35);
+    box-shadow:0 0 30px rgba(244,162,97,0.2);
+  }
+  .opt.archive .opt-icon{
+    background:linear-gradient(135deg,rgba(94,179,228,0.18),rgba(94,179,228,0.05));
+    border:1px solid rgba(94,179,228,0.35);
+    box-shadow:0 0 30px rgba(94,179,228,0.2);
+  }
+  .opt:hover .opt-icon{transform:scale(1.1) rotate(-6deg)}
+
+  .opt h2{font-size:1.25rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .opt p{color:var(--muted);font-size:.88rem;line-height:1.7}
+
+  .live-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border-radius:100px;
+    background:rgba(244,162,97,0.15);
+    border:1px solid rgba(244,162,97,0.4);
+    font-size:.7rem;color:var(--orange-light);font-weight:600;
+  }
+  .live-dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--orange);
+    box-shadow:0 0 10px var(--orange);
+    animation:pulse-dot 1.5s infinite;
+  }
+  @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 </style>
 </head>
 <body>
+<div class="glow-bg">
+  <div class="glow g-blue"></div>
+  <div class="glow g-orange"></div>
+  <div class="glow g-blue2"></div>
+</div>
 
-<a href="index.html" class="back-btn">→ بازگشت به کلاس‌ها</a>
+<div class="wrap">
+  <a href="index.html" class="back">→ بازگشت به کلاس‌ها</a>
 
-<div class="container">
-  <div class="class-header">
-    <h1 id="classTitle">...</h1>
-    <p>لطفاً یکی از گزینه‌های زیر را انتخاب کنید</p>
+  <div class="hero">
+    <div class="label">کلاس انتخاب شده</div>
+    <h1 id="title">...</h1>
+    <p>یکی از گزینه‌های زیر را انتخاب کنید</p>
   </div>
 
   <div class="options">
-    <a id="liveLink" class="option-card live" href="#" target="_blank">
-      <div class="icon-box">🔴</div>
-      <h2>ورود به کلاس آنلاین <span class="pulse"></span></h2>
+    <a id="live" class="opt live" href="#" target="_blank">
+      <div class="opt-icon">🎥</div>
+      <h2>ورود به کلاس آنلاین <span class="live-tag"><span class="live-dot"></span>LIVE</span></h2>
       <p>ورود مستقیم به جلسه زنده</p>
     </a>
-
-    <a id="archiveLink" class="option-card archive" href="#">
-      <div class="icon-box">📚</div>
+    <a id="archive" class="opt archive" href="#">
+      <div class="opt-icon">📂</div>
       <h2>آرشیو جلسات</h2>
-      <p>مشاهده جلسات ضبط‌شده</p>
+      <p>مشاهده جلسات ضبط‌شده قبلی</p>
     </a>
   </div>
 </div>
 
 <script>
-  // 📚 دیتابیس کلاس‌ها
-  // liveLink    = لینک ورود مستقیم به کلاس آنلاین
-  // archiveCount = تعداد جلسات آرشیو (برای نمایش شمارنده)
   const classes = {
-    1: { name:"اخلاق مالی و احکام قراردادها",
-         liveLink:"#",                      // ← لینک ورود مستقیم
-         archiveCount:0 },
-    2: { name:"روش‌های پژوهش در مدیریت",
-         liveLink:"https://vadana09.ec.iau.ir/4051/local/adobevc/join.php?courseid=21506",
-         archiveCount:1 },
-    3: { name:"مبانی سازمان و مدیریت ۱",       liveLink:"#", archiveCount:0 },
-    4: { name:"اصول حسابداری ۱",               liveLink:"#", archiveCount:0 },
-    5: { name:"مبانی روانشناسی",                liveLink:"#", archiveCount:0 },
-    6: { name:"ریاضیات و کاربرد آن در مدیریت ۱", liveLink:"#", archiveCount:0 },
-    7: { name:"زبان انگلیسی",                    liveLink:"#", archiveCount:0 }
+    1:{name:"اخلاق مالی و احکام قراردادها",live:"#"},
+    2:{name:"روش‌های پژوهش در مدیریت",live:"https://vadana09.ec.iau.ir/4051/local/adobevc/join.php?courseid=21506"},
+    3:{name:"مبانی سازمان و مدیریت ۱",live:"#"},
+    4:{name:"اصول حسابداری ۱",live:"#"},
+    5:{name:"مبانی روانشناسی",live:"#"},
+    6:{name:"ریاضیات و کاربرد آن در مدیریت ۱",live:"#"},
+    7:{name:"زبان انگلیسی",live:"#"}
   };
 
-  const params = new URLSearchParams(location.search);
-  const id = params.get('id') || '1';
-  const data = classes[id];
-
-  if (data) {
-    document.getElementById('classTitle').textContent = data.name;
-    document.getElementById('liveLink').href = data.liveLink;
-    document.getElementById('archiveLink').href = `archive.html?id=${id}`;
-  } else {
-    document.getElementById('classTitle').textContent = 'کلاس یافت نشد';
+  const id = new URLSearchParams(location.search).get('id') || '1';
+  const d = classes[id];
+  if(d){
+    document.getElementById('title').textContent = d.name;
+    document.getElementById('live').href = d.live;
+    document.getElementById('archive').href = `archive.html?id=${id}`;
   }
 </script>
 </body>
