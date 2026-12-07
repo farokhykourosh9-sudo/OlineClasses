@@ -33,6 +33,7 @@
       linear-gradient(rgba(94,179,228,0.03) 1px,transparent 1px),
       linear-gradient(90deg,rgba(94,179,228,0.03) 1px,transparent 1px);
     background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
     mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
   }
 
@@ -66,7 +67,6 @@
   @keyframes shine{to{background-position:200% center}}
   .hero p{color:var(--muted);font-size:.95rem}
 
-  /* 🎯 دو گزینه */
   .options{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   @media(max-width:680px){.options{grid-template-columns:1fr}}
 
@@ -76,7 +76,9 @@
     background:linear-gradient(160deg,rgba(15,21,32,0.92),rgba(10,14,23,0.96));
     border:1px solid var(--border);overflow:hidden;
     transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s;
-    backdrop-filter:blur(20px);isolation:isolate;
+    -webkit-backdrop-filter:blur(20px);
+    backdrop-filter:blur(20px);
+    isolation:isolate;
   }
   .opt::before{
     content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;
@@ -110,7 +112,10 @@
   }
   .opt:hover .opt-icon{transform:scale(1.1) rotate(-6deg)}
 
-  .opt h2{font-size:1.25rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .opt h2{
+    font-size:1.25rem;font-weight:800;margin-bottom:10px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
   .opt p{color:var(--muted);font-size:.88rem;line-height:1.7}
 
   .live-tag{
@@ -160,22 +165,27 @@
 </div>
 
 <script>
-  const classes = {
-    1:{name:"اخلاق مالی و احکام قراردادها",live:"#"},
-    2:{name:"روش‌های پژوهش در مدیریت",live:"https://vadana09.ec.iau.ir/4051/local/adobevc/join.php?courseid=21506"},
-    3:{name:"مبانی سازمان و مدیریت ۱",live:"#"},
-    4:{name:"اصول حسابداری ۱",live:"#"},
-    5:{name:"مبانی روانشناسی",live:"#"},
-    6:{name:"ریاضیات و کاربرد آن در مدیریت ۱",live:"#"},
-    7:{name:"زبان انگلیسی",live:"#"}
+  // 📚 دیتابیس کلاس‌ها — لینک ورود مستقیم هر کلاس رو اینجا بذار
+  const CLASSES = {
+    1:{name:"اخلاق مالی و احکام قراردادها", live:"#"},
+    2:{name:"روش‌های پژوهش در مدیریت", live:"https://vadana09.ec.iau.ir/4051/local/adobevc/join.php?courseid=21506"},
+    3:{name:"مبانی سازمان و مدیریت ۱", live:"#"},
+    4:{name:"اصول حسابداری ۱", live:"#"},
+    5:{name:"مبانی روانشناسی", live:"#"},
+    6:{name:"ریاضیات و کاربرد آن در مدیریت ۱", live:"#"},
+    7:{name:"زبان انگلیسی", live:"#"}
   };
 
   const id = new URLSearchParams(location.search).get('id') || '1';
-  const d = classes[id];
+  const d = CLASSES[id];
+
   if(d){
     document.getElementById('title').textContent = d.name;
     document.getElementById('live').href = d.live;
     document.getElementById('archive').href = `archive.html?id=${id}`;
+    document.title = d.name;
+  } else {
+    document.getElementById('title').textContent = 'کلاس یافت نشد';
   }
 </script>
 </body>
