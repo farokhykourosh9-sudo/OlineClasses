@@ -29,6 +29,7 @@
       linear-gradient(rgba(94,179,228,0.03) 1px,transparent 1px),
       linear-gradient(90deg,rgba(94,179,228,0.03) 1px,transparent 1px);
     background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
     mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
   }
   .wrap{position:relative;z-index:2;max-width:900px;margin:0 auto}
@@ -70,6 +71,7 @@
     border:1px solid var(--border);
     text-decoration:none;color:var(--text);
     transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s;
+    -webkit-backdrop-filter:blur(20px);
     backdrop-filter:blur(20px);
     position:relative;overflow:hidden;
   }
@@ -167,15 +169,20 @@
   };
 
   // ============================================================
-  // 📚 آرشیو جلسات — برای اضافه کردن جلسه جدید، یک آیتم اضافه کن
-  // { title:"جلسه ۲", date:"۱۴۰۴/۰۲/۲۰", url:"لینک_ضبط" }
+  // 📚 آرشیو جلسات
+  // برای اضافه کردن جلسه جدید، یک آیتم به آرایه اضافه کن:
+  // {title:"جلسه ۲", date:"۱۴۰۴/۰۲/۲۰", url:"لینک_ضبط"}
   // ============================================================
   const archives = {
     1:[],
     2:[
-      {title:"جلسه ۱",date:"جلسه اول",url:"https://vadana09.ec.iau.ir/4051/local/adobevc/view_recording.php?id=7126"}
+      {title:"جلسه ۱", date:"جلسه اول", url:"https://vadana09.ec.iau.ir/4051/local/adobevc/view_recording.php?id=7126"}
     ],
-    3:[],4:[],5:[],6:[],7:[]
+    3:[],
+    4:[],
+    5:[],
+    6:[],
+    7:[]
   };
 
   const id = new URLSearchParams(location.search).get('id') || '1';
@@ -192,10 +199,11 @@
         <p>هنوز جلسه‌ای برای این کلاس آرشیو نشده است.</p>
       </div>`;
   } else {
-    items.forEach((s,i)=>{
+    items.forEach((s, i) => {
       const a = document.createElement('a');
-      a.className='session';
-      a.href=s.url; a.target='_blank';
+      a.className = 'session';
+      a.href = s.url;
+      a.target = '_blank';
       a.innerHTML = `
         <div class="num">${String(i+1).padStart(2,'0')}</div>
         <div class="info">
@@ -204,10 +212,10 @@
         </div>
         <div class="play">▶</div>
       `;
-      a.addEventListener('mousemove',e=>{
-        const r=a.getBoundingClientRect();
-        a.style.setProperty('--mx',(e.clientX-r.left)+'px');
-        a.style.setProperty('--my',(e.clientY-r.top)+'px');
+      a.addEventListener('mousemove', e => {
+        const r = a.getBoundingClientRect();
+        a.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        a.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
       list.appendChild(a);
     });
