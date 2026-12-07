@@ -3,46 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>پورتال کلاس‌های من</title>
+<title>صفحه کلاس</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif}
-  
   :root{
-    --bg:#0a0e17;
-    --bg2:#0f1520;
-    --blue:#5eb3e4;
-    --blue-light:#8fcdf0;
-    --blue-deep:#2d7bb8;
-    --orange:#f4a261;
-    --orange-light:#ffb877;
-    --text:#e8eef5;
-    --muted:#7a8a9e;
-    --border:rgba(94,179,228,0.12);
+    --bg:#0a0e17;--bg2:#0f1520;
+    --blue:#5eb3e4;--blue-light:#8fcdf0;--blue-deep:#2d7bb8;
+    --orange:#f4a261;--orange-light:#ffb877;
+    --text:#e8eef5;--muted:#7a8a9e;--border:rgba(94,179,228,0.12);
   }
-
   body{
-    min-height:100vh;
-    background:var(--bg);
-    color:var(--text);
-    overflow-x:hidden;
-    padding:60px 24px 80px;
-    position:relative;
+    min-height:100vh;background:var(--bg);color:var(--text);
+    overflow-x:hidden;position:relative;padding:50px 24px;
   }
 
-  /* 🌟 هاله‌های نورپردازی */
   .glow-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   .glow{position:absolute;border-radius:50%;filter:blur(140px);animation:float 20s ease-in-out infinite}
-  .glow.g-blue{width:600px;height:600px;background:var(--blue);top:-200px;right:-150px;opacity:.22}
-  .glow.g-orange{width:550px;height:550px;background:var(--orange);bottom:-180px;left:-150px;opacity:.18;animation-delay:-7s}
-  .glow.g-blue2{width:400px;height:400px;background:var(--blue-deep);top:45%;left:40%;opacity:.15;animation-delay:-14s}
+  .glow.g-blue{width:600px;height:600px;background:var(--blue);top:-180px;left:-120px;opacity:.22}
+  .glow.g-orange{width:580px;height:580px;background:var(--orange);bottom:-220px;right:-160px;opacity:.18;animation-delay:-7s}
+  .glow.g-blue2{width:380px;height:380px;background:var(--blue-deep);top:50%;right:35%;opacity:.14;animation-delay:-14s}
   @keyframes float{
     0%,100%{transform:translate(0,0) scale(1)}
-    33%{transform:translate(60px,-50px) scale(1.1)}
-    66%{transform:translate(-40px,40px) scale(.95)}
+    50%{transform:translate(50px,-40px) scale(1.08)}
   }
-
-  /* 🌐 شبکه ظریف */
   body::before{
     content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
     background-image:
@@ -52,148 +36,100 @@
     mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
   }
 
-  .wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto}
+  .wrap{position:relative;z-index:2;max-width:960px;margin:0 auto}
 
-  /* ✨ هدر */
-  .header{text-align:center;margin-bottom:70px}
-  .badge{
+  .back{
     display:inline-flex;align-items:center;gap:8px;
-    padding:8px 18px;border-radius:100px;
+    color:var(--muted);text-decoration:none;font-size:.9rem;
+    margin-bottom:40px;padding:10px 18px;border-radius:100px;
+    border:1px solid transparent;transition:.3s;
+  }
+  .back:hover{color:var(--blue-light);border-color:var(--border);background:rgba(94,179,228,0.04)}
+
+  .hero{text-align:center;margin-bottom:60px}
+  .hero .label{
+    display:inline-block;padding:6px 16px;border-radius:100px;
     background:rgba(94,179,228,0.06);
     border:1px solid var(--border);
-    font-size:.8rem;color:var(--blue-light);
-    letter-spacing:.5px;margin-bottom:24px;
-    backdrop-filter:blur(10px);
+    font-size:.75rem;color:var(--blue-light);
+    letter-spacing:.5px;margin-bottom:20px;
   }
-  .badge::before{
-    content:'';width:6px;height:6px;border-radius:50%;
-    background:var(--orange);
-    box-shadow:0 0 12px var(--orange);
-    animation:pulse-dot 2s infinite;
-  }
-  @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
-
-  .header h1{
-    font-size:clamp(2rem,5vw,3.2rem);
-    font-weight:900;line-height:1.2;
-    margin-bottom:16px;letter-spacing:-.02em;
-  }
-  .header h1 .grad{
-    background:linear-gradient(120deg,var(--blue-light) 0%,var(--blue) 30%,var(--orange-light) 70%,var(--orange) 100%);
+  .hero h1{
+    font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900;line-height:1.3;
+    background:linear-gradient(120deg,var(--blue-light),var(--blue) 40%,var(--orange-light) 70%,var(--orange));
     background-size:200% auto;
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;
     animation:shine 6s linear infinite;
+    margin-bottom:14px;
   }
   @keyframes shine{to{background-position:200% center}}
-  .header p{color:var(--muted);font-size:1.05rem;font-weight:300}
+  .hero p{color:var(--muted);font-size:.95rem}
 
-  /* 🃏 گرید کارت‌ها */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-    gap:22px;
-  }
+  /* 🎯 دو گزینه */
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:680px){.options{grid-template-columns:1fr}}
 
-  .card{
-    position:relative;
+  .opt{
+    position:relative;display:block;text-decoration:none;color:var(--text);
+    padding:44px 32px;border-radius:26px;
     background:linear-gradient(160deg,rgba(15,21,32,0.92),rgba(10,14,23,0.96));
-    border:1px solid var(--border);
-    border-radius:22px;
-    padding:32px 28px;
-    cursor:pointer;
-    overflow:hidden;
+    border:1px solid var(--border);overflow:hidden;
     transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s;
-    backdrop-filter:blur(20px);
-    isolation:isolate;
+    backdrop-filter:blur(20px);isolation:isolate;
   }
-
-  /* 🔦 نور دنبال‌کننده موس */
-  .card::before{
-    content:'';position:absolute;inset:0;z-index:-1;
-    background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),
-      rgba(94,179,228,0.12),transparent 40%);
-    opacity:0;transition:opacity .4s;
+  .opt::before{
+    content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;
   }
-  .card:hover::before{opacity:1}
-
-  /* خط بالای کارت */
-  .card::after{
-    content:'';position:absolute;top:0;left:0;right:0;height:1px;
-    background:linear-gradient(90deg,transparent,var(--blue),var(--orange),transparent);
-    opacity:0;transition:opacity .4s;
+  .opt.live::before{
+    background:radial-gradient(circle at 50% 0%,rgba(244,162,97,0.25),transparent 60%);
   }
-  .card:hover::after{opacity:.9}
-
-  .card:hover{
-    transform:translateY(-10px);
-    border-color:rgba(94,179,228,0.4);
-    box-shadow:
-      0 30px 60px -20px rgba(0,0,0,0.8),
-      0 0 0 1px rgba(94,179,228,0.1),
-      0 20px 50px -10px rgba(94,179,228,0.15);
+  .opt.archive::before{
+    background:radial-gradient(circle at 50% 0%,rgba(94,179,228,0.22),transparent 60%);
   }
+  .opt:hover::before{opacity:1}
+  .opt:hover{transform:translateY(-8px)}
+  .opt.live:hover{border-color:rgba(244,162,97,0.5);box-shadow:0 30px 60px -20px rgba(244,162,97,0.3)}
+  .opt.archive:hover{border-color:rgba(94,179,228,0.5);box-shadow:0 30px 60px -20px rgba(94,179,228,0.3)}
 
-  .card-inner{position:relative;z-index:1}
-
-  .icon-wrap{
-    width:60px;height:60px;border-radius:18px;
+  .opt-icon{
+    width:76px;height:76px;border-radius:22px;
     display:flex;align-items:center;justify-content:center;
-    font-size:1.7rem;margin-bottom:22px;
-    position:relative;
-    background:linear-gradient(135deg,rgba(94,179,228,0.15),rgba(244,162,97,0.08));
-    border:1px solid rgba(94,179,228,0.25);
-    transition:transform .4s;
+    font-size:2rem;margin-bottom:26px;
+    transition:transform .5s;position:relative;
   }
-  .card:hover .icon-wrap{transform:scale(1.1) rotate(-5deg)}
+  .opt.live .opt-icon{
+    background:linear-gradient(135deg,rgba(244,162,97,0.18),rgba(244,162,97,0.05));
+    border:1px solid rgba(244,162,97,0.35);
+    box-shadow:0 0 30px rgba(244,162,97,0.2);
+  }
+  .opt.archive .opt-icon{
+    background:linear-gradient(135deg,rgba(94,179,228,0.18),rgba(94,179,228,0.05));
+    border:1px solid rgba(94,179,228,0.35);
+    box-shadow:0 0 30px rgba(94,179,228,0.2);
+  }
+  .opt:hover .opt-icon{transform:scale(1.1) rotate(-6deg)}
 
-  .card h3{
-    font-size:1.1rem;font-weight:700;
-    line-height:1.6;margin-bottom:18px;
-    color:var(--text);
-  }
+  .opt h2{font-size:1.25rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .opt p{color:var(--muted);font-size:.88rem;line-height:1.7}
 
-  .arrow-row{
-    display:flex;align-items:center;justify-content:space-between;
-    padding-top:16px;
-    border-top:1px solid rgba(94,179,228,0.08);
+  .live-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 10px;border-radius:100px;
+    background:rgba(244,162,97,0.15);
+    border:1px solid rgba(244,162,97,0.4);
+    font-size:.7rem;color:var(--orange-light);font-weight:600;
   }
-  .arrow-row span{
-    font-size:.82rem;color:var(--muted);
-    letter-spacing:.3px;
+  .live-dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--orange);
+    box-shadow:0 0 10px var(--orange);
+    animation:pulse-dot 1.5s infinite;
   }
-  .arrow-icon{
-    width:32px;height:32px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(94,179,228,0.08);
-    color:var(--blue);font-size:.9rem;
-    transition:all .4s;
-  }
-  .card:hover .arrow-icon{
-    background:linear-gradient(135deg,var(--blue),var(--orange));
-    color:var(--bg);
-    transform:translateX(-4px);
-    box-shadow:0 0 20px rgba(94,179,228,0.5);
-  }
-
-  /* 🔢 شماره کلاس */
-  .num{
-    position:absolute;top:20px;left:24px;
-    font-size:3.5rem;font-weight:900;
-    color:rgba(94,179,228,0.06);
-    line-height:1;transition:all .4s;
-  }
-  .card:hover .num{color:rgba(244,162,97,0.14)}
-
-  @media(max-width:500px){
-    body{padding:40px 16px}
-    .card{padding:26px 22px}
-    .num{font-size:2.5rem}
-  }
+  @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 </style>
 </head>
 <body>
-
 <div class="glow-bg">
   <div class="glow g-blue"></div>
   <div class="glow g-orange"></div>
@@ -201,49 +137,46 @@
 </div>
 
 <div class="wrap">
-  <div class="header">
-    <div class="badge">پورتال آموزشی • نسخه ۱۴۰۴</div>
-    <h1>کلاس‌های <span class="grad">من</span></h1>
-    <p>برای ورود، روی هر کلاس کلیک کنید</p>
+  <a href="index.html" class="back">→ بازگشت به کلاس‌ها</a>
+
+  <div class="hero">
+    <div class="label">کلاس انتخاب شده</div>
+    <h1 id="title">...</h1>
+    <p>یکی از گزینه‌های زیر را انتخاب کنید</p>
   </div>
 
-  <div class="grid" id="grid"></div>
+  <div class="options">
+    <a id="live" class="opt live" href="#" target="_blank">
+      <div class="opt-icon">🎥</div>
+      <h2>ورود به کلاس آنلاین <span class="live-tag"><span class="live-dot"></span>LIVE</span></h2>
+      <p>ورود مستقیم به جلسه زنده</p>
+    </a>
+    <a id="archive" class="opt archive" href="#">
+      <div class="opt-icon">📂</div>
+      <h2>آرشیو جلسات</h2>
+      <p>مشاهده جلسات ضبط‌شده قبلی</p>
+    </a>
+  </div>
 </div>
 
 <script>
-  const classes = [
-    {id:1,name:"اخلاق مالی و احکام قراردادها",icon:"⚖️"},
-    {id:2,name:"روش‌های پژوهش در مدیریت",icon:"🔬"},
-    {id:3,name:"مبانی سازمان و مدیریت ۱",icon:"🏛️"},
-    {id:4,name:"اصول حسابداری ۱",icon:"📈"},
-    {id:5,name:"مبانی روانشناسی",icon:"🧬"},
-    {id:6,name:"ریاضیات و کاربرد آن در مدیریت ۱",icon:"∫"},
-    {id:7,name:"زبان انگلیسی",icon:"🅰️"}
-  ];
+  const classes = {
+    1:{name:"اخلاق مالی و احکام قراردادها",live:"#"},
+    2:{name:"روش‌های پژوهش در مدیریت",live:"https://vadana09.ec.iau.ir/4051/local/adobevc/join.php?courseid=21506"},
+    3:{name:"مبانی سازمان و مدیریت ۱",live:"#"},
+    4:{name:"اصول حسابداری ۱",live:"#"},
+    5:{name:"مبانی روانشناسی",live:"#"},
+    6:{name:"ریاضیات و کاربرد آن در مدیریت ۱",live:"#"},
+    7:{name:"زبان انگلیسی",live:"#"}
+  };
 
-  const grid = document.getElementById('grid');
-  classes.forEach((c,i)=>{
-    const el = document.createElement('div');
-    el.className='card';
-    el.innerHTML = `
-      <div class="num">${String(i+1).padStart(2,'0')}</div>
-      <div class="card-inner">
-        <div class="icon-wrap">${c.icon}</div>
-        <h3>${c.name}</h3>
-        <div class="arrow-row">
-          <span>ورود به کلاس</span>
-          <div class="arrow-icon">←</div>
-        </div>
-      </div>
-    `;
-    el.addEventListener('mousemove', e=>{
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX-r.left)+'px');
-      el.style.setProperty('--my', (e.clientY-r.top)+'px');
-    });
-    el.onclick = ()=> location.href = `class.html?id=${c.id}`;
-    grid.appendChild(el);
-  });
+  const id = new URLSearchParams(location.search).get('id') || '1';
+  const d = classes[id];
+  if(d){
+    document.getElementById('title').textContent = d.name;
+    document.getElementById('live').href = d.live;
+    document.getElementById('archive').href = `archive.html?id=${id}`;
+  }
 </script>
 </body>
 </html>
