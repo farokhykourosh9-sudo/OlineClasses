@@ -4,96 +4,158 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>آرشیو جلسات</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn',sans-serif; }
-  body {
-    min-height:100vh;
-    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
-    color:#fff; padding:40px 20px;
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif}
+  :root{
+    --bg:#0a0e17;--bg2:#0f1520;
+    --blue:#5eb3e4;--blue-light:#8fcdf0;--blue-deep:#2d7bb8;
+    --orange:#f4a261;--orange-light:#ffb877;
+    --text:#e8eef5;--muted:#7a8a9e;--border:rgba(94,179,228,0.12);
   }
-  .container { max-width:900px; margin:0 auto; }
-  .back-btn {
-    color:#94a3b8; text-decoration:none; font-size:.95rem;
-    display:inline-flex; align-items:center; gap:6px;
-    margin-bottom:30px; transition:.3s;
+  body{
+    min-height:100vh;background:var(--bg);color:var(--text);
+    overflow-x:hidden;padding:50px 24px;
   }
-  .back-btn:hover { color:#38bdf8; }
-  .page-header { text-align:center; margin-bottom:45px; }
-  .page-header h1 {
-    font-size:2rem; font-weight:900;
-    background:linear-gradient(90deg,#38bdf8,#a78bfa);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  .glow-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .glow{position:absolute;border-radius:50%;filter:blur(140px);animation:float 20s ease-in-out infinite}
+  .glow.g-blue{width:560px;height:560px;background:var(--blue);top:-180px;right:-140px;opacity:.22}
+  .glow.g-orange{width:600px;height:600px;background:var(--orange);bottom:-250px;left:-180px;opacity:.18;animation-delay:-8s}
+  .glow.g-blue2{width:360px;height:360px;background:var(--blue-deep);top:45%;left:45%;opacity:.13;animation-delay:-15s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.1)}}
+  body::before{
+    content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(94,179,228,0.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(94,179,228,0.03) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+  }
+  .wrap{position:relative;z-index:2;max-width:900px;margin:0 auto}
+
+  .back{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--muted);text-decoration:none;font-size:.9rem;
+    margin-bottom:40px;padding:10px 18px;border-radius:100px;
+    border:1px solid transparent;transition:.3s;
+  }
+  .back:hover{color:var(--blue-light);border-color:var(--border);background:rgba(94,179,228,0.04)}
+
+  .hero{text-align:center;margin-bottom:50px}
+  .hero .label{
+    display:inline-block;padding:6px 16px;border-radius:100px;
+    background:rgba(244,162,97,0.06);
+    border:1px solid rgba(244,162,97,0.25);
+    font-size:.75rem;color:var(--orange-light);
+    letter-spacing:.5px;margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:900;
+    background:linear-gradient(120deg,var(--blue-light),var(--blue) 40%,var(--orange-light) 80%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 6s linear infinite;
     margin-bottom:10px;
   }
-  .page-header p { color:#94a3b8; }
+  @keyframes shine{to{background-position:200% center}}
+  .hero p{color:var(--muted);font-size:.95rem}
 
-  .session-list { display:flex; flex-direction:column; gap:16px; }
-  .session {
-    background:rgba(30,41,59,0.75);
-    border:1px solid rgba(148,163,184,0.18);
-    border-radius:18px;
-    padding:22px 26px;
-    display:flex; align-items:center; gap:20px;
-    text-decoration:none; color:#fff;
-    transition:all .3s ease;
-    backdrop-filter:blur(10px);
+  .list{display:flex;flex-direction:column;gap:16px}
+
+  .session{
+    display:flex;align-items:center;gap:22px;
+    padding:24px 28px;border-radius:20px;
+    background:linear-gradient(160deg,rgba(15,21,32,0.88),rgba(10,14,23,0.94));
+    border:1px solid var(--border);
+    text-decoration:none;color:var(--text);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s;
+    backdrop-filter:blur(20px);
+    position:relative;overflow:hidden;
   }
-  .session:hover {
-    transform:translateX(-6px);
-    border-color:rgba(56,189,248,0.6);
-    box-shadow:0 12px 30px rgba(56,189,248,0.2);
-    background:rgba(30,41,59,0.95);
+  .session::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),
+      rgba(94,179,228,0.1),transparent 40%);
+    opacity:0;transition:opacity .4s;pointer-events:none;
   }
-  .session-num {
-    width:52px; height:52px; flex-shrink:0;
-    border-radius:14px;
-    background:linear-gradient(135deg,#38bdf8,#a78bfa);
-    display:flex; align-items:center; justify-content:center;
-    font-weight:900; font-size:1.2rem;
+  .session:hover::before{opacity:1}
+  .session:hover{
+    transform:translateX(-8px);
+    border-color:rgba(94,179,228,0.45);
+    box-shadow:0 20px 50px -15px rgba(94,179,228,0.25);
   }
-  .session-info { flex:1; }
-  .session-info h3 { font-size:1.05rem; font-weight:700; margin-bottom:6px; }
-  .session-info span { color:#94a3b8; font-size:.85rem; }
-  .session-play {
-    width:42px; height:42px; flex-shrink:0;
-    border-radius:50%;
-    background:rgba(56,189,248,0.15);
-    display:flex; align-items:center; justify-content:center;
-    color:#38bdf8; font-size:1.1rem;
-    transition:.3s;
+
+  .num{
+    width:56px;height:56px;flex-shrink:0;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:1.15rem;
+    background:linear-gradient(135deg,rgba(94,179,228,0.15),rgba(244,162,97,0.1));
+    border:1px solid rgba(94,179,228,0.3);
+    color:var(--blue-light);
+    transition:.4s;
   }
-  .session:hover .session-play {
-    background:#38bdf8; color:#0f172a;
+  .session:hover .num{
+    background:linear-gradient(135deg,var(--blue),var(--orange));
+    color:var(--bg);
+    box-shadow:0 0 25px rgba(94,179,228,0.5);
   }
-  .empty {
-    text-align:center; padding:60px 20px;
-    background:rgba(30,41,59,0.5);
-    border-radius:20px; border:1px dashed rgba(148,163,184,0.3);
+
+  .info{flex:1;min-width:0}
+  .info h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+  .info span{color:var(--muted);font-size:.82rem}
+
+  .play{
+    width:46px;height:46px;flex-shrink:0;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(244,162,97,0.08);
+    border:1px solid rgba(244,162,97,0.25);
+    color:var(--orange);font-size:1rem;
+    transition:.4s;
   }
-  .empty .icon { font-size:3rem; margin-bottom:16px; }
-  .empty p { color:#94a3b8; }
+  .session:hover .play{
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    color:var(--bg);border-color:var(--orange);
+    box-shadow:0 0 25px rgba(244,162,97,0.5);
+  }
+
+  .empty{
+    text-align:center;padding:70px 24px;
+    background:rgba(15,21,32,0.5);
+    border:1px dashed rgba(94,179,228,0.2);
+    border-radius:22px;
+  }
+  .empty-icon{font-size:3rem;margin-bottom:18px;opacity:.6}
+  .empty p{color:var(--muted);font-size:.95rem}
+
+  @media(max-width:500px){
+    body{padding:40px 16px}
+    .session{padding:20px;gap:14px}
+    .num{width:46px;height:46px;font-size:1rem}
+    .play{width:40px;height:40px}
+  }
 </style>
 </head>
 <body>
+<div class="glow-bg">
+  <div class="glow g-blue"></div>
+  <div class="glow g-orange"></div>
+  <div class="glow g-blue2"></div>
+</div>
 
-<div class="container">
-  <a href="javascript:history.back()" class="back-btn">→ بازگشت</a>
+<div class="wrap">
+  <a href="javascript:history.back()" class="back">→ بازگشت</a>
 
-  <div class="page-header">
-    <h1>📚 آرشیو جلسات</h1>
-    <p id="className">...</p>
+  <div class="hero">
+    <div class="label">آرشیو جلسات</div>
+    <h1 id="title">...</h1>
+    <p>جلسات ضبط‌شده این کلاس</p>
   </div>
 
-  <div class="session-list" id="sessionList"></div>
+  <div class="list" id="list"></div>
 </div>
 
 <script>
-  // ============================================================
-  //  📚 آرشیو جلسات هر کلاس
-  //  برای اضافه کردن جلسه جدید، فقط یک آیتم به آرایه اضافه کن:
-  //  { title:"جلسه ۲", date:"۱۴۰۴/۰۲/۱۵", url:"لینک_ضبط" }
-  // ============================================================
   const classNames = {
     1:"اخلاق مالی و احکام قراردادها",
     2:"روش‌های پژوهش در مدیریت",
@@ -104,49 +166,49 @@
     7:"زبان انگلیسی"
   };
 
+  // ============================================================
+  // 📚 آرشیو جلسات — برای اضافه کردن جلسه جدید، یک آیتم اضافه کن
+  // { title:"جلسه ۲", date:"۱۴۰۴/۰۲/۲۰", url:"لینک_ضبط" }
+  // ============================================================
   const archives = {
-    1: [],
-    2: [
-        { title:"جلسه ۱", date:"جلسه اول", url:"https://vadana09.ec.iau.ir/4051/local/adobevc/view_recording.php?id=7126" }
-        // 👇 برای جلسه بعدی این خط رو از حالت کامنت خارج کن و لینک جدید رو بذار:
-        // , { title:"جلسه ۲", date:"...", url:"لینک_جلسه_دوم" }
+    1:[],
+    2:[
+      {title:"جلسه ۱",date:"جلسه اول",url:"https://vadana09.ec.iau.ir/4051/local/adobevc/view_recording.php?id=7126"}
     ],
-    3: [],
-    4: [],
-    5: [],
-    6: [],
-    7: []
+    3:[],4:[],5:[],6:[],7:[]
   };
 
-  const params = new URLSearchParams(location.search);
-  const id = params.get('id') || '1';
+  const id = new URLSearchParams(location.search).get('id') || '1';
+  document.getElementById('title').textContent = classNames[id] || 'کلاس';
+  document.title = 'آرشیو | ' + (classNames[id] || '');
 
-  document.getElementById('className').textContent = classNames[id] || 'کلاس';
-  document.title = `آرشیو | ${classNames[id] || ''}`;
-
-  const list = document.getElementById('sessionList');
+  const list = document.getElementById('list');
   const items = archives[id] || [];
 
-  if (items.length === 0) {
+  if(items.length === 0){
     list.innerHTML = `
       <div class="empty">
-        <div class="icon">📭</div>
+        <div class="empty-icon">📭</div>
         <p>هنوز جلسه‌ای برای این کلاس آرشیو نشده است.</p>
       </div>`;
   } else {
-    items.forEach((s, i) => {
+    items.forEach((s,i)=>{
       const a = document.createElement('a');
-      a.className = 'session';
-      a.href = s.url;
-      a.target = '_blank';
+      a.className='session';
+      a.href=s.url; a.target='_blank';
       a.innerHTML = `
-        <div class="session-num">${i + 1}</div>
-        <div class="session-info">
+        <div class="num">${String(i+1).padStart(2,'0')}</div>
+        <div class="info">
           <h3>${s.title}</h3>
           <span>📅 ${s.date}</span>
         </div>
-        <div class="session-play">▶</div>
+        <div class="play">▶</div>
       `;
+      a.addEventListener('mousemove',e=>{
+        const r=a.getBoundingClientRect();
+        a.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        a.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
       list.appendChild(a);
     });
   }
